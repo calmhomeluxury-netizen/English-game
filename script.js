@@ -47,14 +47,62 @@ function showQuestion() {
 
 }
 
+
+const contractions = {
+    "i'm": "i am",
+    "you're": "you are",
+    "he's": "he is",
+    "she's": "she is",
+    "it's": "it is",
+    "we're": "we are",
+    "they're": "they are",
+
+    "i've": "i have",
+    "you've": "you have",
+    "we've": "we have",
+    "they've": "they have",
+
+    "i'll": "i will",
+    "you'll": "you will",
+    "he'll": "he will",
+    "she'll": "she will",
+    "we'll": "we will",
+    "they'll": "they will",
+
+    "don't": "do not",
+    "doesn't": "does not",
+    "didn't": "did not",
+
+    "can't": "cannot",
+    "won't": "will not",
+
+    "isn't": "is not",
+    "aren't": "are not",
+    "wasn't": "was not",
+    "weren't": "were not",
+
+    "hasn't": "has not",
+    "haven't": "have not",
+    "hadn't": "had not",
+    "my name's": "my name is"
+};
+
 function normalizeText(text) {
 
-    return text
-        .toLowerCase()                 // Không phân biệt hoa/thường
-        .trim()                        // Bỏ khoảng trắng đầu cuối
-        .replace(/[.,!?;:'"()]/g, "")  // Bỏ dấu câu
-        .replace(/\s+/g, " ");         // Nhiều khoảng trắng -> 1 khoảng trắng
+    text = text.toLowerCase();
 
+    for (const shortForm in contractions) {
+
+        const regex = new RegExp("\\b" + shortForm.replace("'", "\\'") + "\\b", "g");
+
+        text = text.replace(regex, contractions[shortForm]);
+
+    }
+
+    return text
+        .replace(/[.,!?;:'"()[\]{}]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
 }
 
 function checkAnswer() {
